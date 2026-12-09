@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Examples · CLSPModels.jl</title><meta name="title" content="Examples · CLSPModels.jl"/><meta property="og:title" content="Examples · CLSPModels.jl"/><meta property="twitter:title" content="Examples · CLSPModels.jl"/><meta name="description" content="Documentation for CLSPModels.jl."/><meta property="og:description" content="Documentation for CLSPModels.jl."/><meta property="twitter:description" content="Documentation for CLSPModels.jl."/><meta property="og:url" content="https://econcz.github.io/CLSPModels.jl/examples/"/><meta property="twitter:url" content="https://econcz.github.io/CLSPModels.jl/examples/"/><link rel="canonical" href="https://econcz.github.io/CLSPModels.jl/examples/"/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../">CLSPModels.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../">Home</a></li><li><a class="tocitem" href="../method/">How CLSP Works</a></li><li class="is-active"><a class="tocitem" href>Examples</a><ul class="internal"><li><a class="tocitem" href="#1-quick-example-cmls-rp"><span>1. Quick Example: CMLS (RP)</span></a></li><li><a class="tocitem" href="#2-ap-tm-with-non-negativity-bounds"><span>2. AP (TM) with Non-Negativity Bounds</span></a></li><li><a class="tocitem" href="#3-inequality-constraints-via-s-and-slack_sign"><span>3. Inequality Constraints via <code>S</code> and <code>slack_sign</code></span></a></li><li><a class="tocitem" href="#4-step-2-α-ρ-residual-and-status"><span>4. Step 2: α, ρ, Residual and Status</span></a></li><li><a class="tocitem" href="#5-diagnostics-summary-corr-ttest"><span>5. Diagnostics: <code>summary()</code>, <code>corr()</code>, <code>ttest()</code></span></a></li><li><a class="tocitem" href="#6-choosing-α-by-cross-validation-cv_alpha"><span>6. Choosing α by Cross-Validation: <code>cv_alpha()</code></span></a></li><li><a class="tocitem" href="#7-subspace-restriction-with-z"><span>7. Subspace Restriction with <code>Z</code></span></a></li><li><a class="tocitem" href="#8-residual-sign-refinement-r-1"><span>8. Residual-Sign Refinement (<code>r</code> &gt; 1)</span></a></li><li><a class="tocitem" href="#9-truncation-of-small-singular-values-rcond"><span>9. Truncation of Small Singular Values: <code>rcond</code></span></a></li><li><a class="tocitem" href="#10-ap-tm-with-grouped-totals-and-a-zero-diagonal"><span>10. AP (TM) with Grouped Totals and a Zero Diagonal</span></a></li><li><a class="tocitem" href="#11-reading-the-results"><span>11. Reading the Results</span></a></li><li><a class="tocitem" href="#12-column-scaling-scale"><span>12. Column Scaling: <code>scale</code></span></a></li></ul></li><li><a class="tocitem" href="../reference/">User Reference</a></li><li><a class="tocitem" href="../troubleshooting/">Troubleshooting and Limitations</a></li><li><a class="tocitem" href="../versions/">Differences and Changes</a></li><li><a class="tocitem" href="../citing/">Citing and License</a></li><li><a class="tocitem" href="../api/">API</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href>Examples</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Examples</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/econcz/CLSPModels.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/econcz/CLSPModels.jl/blob/main/docs/src/examples.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="examples"><a class="docs-heading-anchor" href="#examples">Examples</a><a id="examples-1"></a><a class="docs-heading-anchor-permalink" href="#examples" title="Permalink"></a></h1><p>Each example below is self-contained; the output shown was produced by running it with CLSPModels.jl 1.0.0 (Julia 1.13.4, macOS arm64). Examples 2, 4, 8–10 and 12 use no random data and reproduce the output of the corresponding rclsp and pyclsp examples; the random data of the others are drawn with Julia&#39;s <code>Random.Xoshiro</code>, so they, and the numbers computed from them, differ from those of the R examples (R&#39;s random number generator) and the Python examples (numpy&#39;s). The outputs were produced with Julia 1.13; Julia&#39;s random-number streams can also differ between Julia versions (e.g. 1.10), so the random data, and the outputs that depend on them, can differ there as well. The last digits of solver-dependent values may differ across platforms and solver versions.</p><h2 id="1-quick-example-cmls-rp"><a class="docs-heading-anchor" href="#1-quick-example-cmls-rp">1. Quick Example: CMLS (RP)</a><a id="1-quick-example-cmls-rp-1"></a><a class="docs-heading-anchor-permalink" href="#1-quick-example-cmls-rp" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, LinearAlgebra, Random, Printf
+
+# CMLS (RP), based on known stationary points and curvature signs of
+# y = D x + e, x to be estimated
+
+rng      = Xoshiro(123456789)
+
+# sample (dataset): a cubic trend on an ordered grid
+k        = 100                      # number of observations in D
+c        = 3.0                      # known value f(1), the sum of coefficients
+# ordered grid t_1 &lt; ... &lt; t_k and D = [1, t, t², t³]
+t        = collect(range(-1, 1; length = k))
+D        = [ones(k) t t .^ 2 t .^ 3]
+b_true   = [2.0, -3.0, 0.0, 4.0]    # f(t) = 2 − 3t + 4t³
+t_s      = [-0.5, 0.5]              # known stationary points, f&#39;(t_s) = 0
+# y_t = D b_true + e_t, e ~ N(0, 0.5²)
+y        = D * b_true .+ 0.5 .* randn(rng, k)
+
+# model
+# b: c, the zeros of the curvature rows and of the stationary points, and
+# the values of y_t
+b        = [c; zeros(k); zeros(length(t_s)); y]
+# C: a row of ones (f(1)), the 2nd derivatives f&#39;&#39;(t_i) and the 1st
+# derivatives f&#39;(t_s)
+C        = [ones(1, 4);
+            zeros(k, 2) fill(2.0, k) 6 .* t;
+            zeros(2) ones(2) 2 .* t_s 3 .* t_s .^ 2]
+# S: a zero vector, S_ii = +1 for f&#39;&#39;(t_i) ≤ 0 (t_i &lt; 0) and S_ii = −1 for
+# f&#39;&#39;(t_i) ≥ 0 (t_i &gt; 0), and a zero matrix
+S        = [zeros(1, k);
+            Matrix(Diagonal(-sign.(t)));
+            zeros(2, k)]
+model    = clsp(problem = &quot;cmls&quot;, b = b, C = C, S = S, M = D,
+                r = 1,              # a solution without refinement
+                alpha = 1.0,        # unique, minimum-norm (α = 1)
+                slack_sign = true)  # s ≥ 0: the curvature rows are inequalities
+
+# results
+x        = vec(model.x)
+println(&quot;true beta (x_M):     &quot;, round.(b_true; digits = 4))
+println(&quot;beta hat (x_M hat):  &quot;, round.(x; digits = 4))
+println(&quot;f(1) = sum of beta hat (c = 3 in the first row of C): &quot;,
+        round(sum(x); digits = 4))
+println(&quot;f&#39;(t_s) at t_s = ±0.5: &quot;, round.(C[end-1:end, :] * x; digits = 4))
+println(&quot;share of points with the known sign of f&#39;&#39;(t_i): &quot;,
+        round(sum(sign.(C[2:k+1, :] * x) .== sign.(t)) / k; digits = 4))
+display(summary(model))
+
+res      = ttest(model; sample_size = 30, seed = 123456789, partial = true)
+@printf(&quot;bootstrap, NRMSE_partial: nrmse = %.4f, mean_null = %.4f, \
+         p_two_sided = %.4g\n&quot;,
+        res.nrmse, res.mean_null, res.p_two_sided)</code></pre><p>Output:</p><pre><code class="language-text hljs">true beta (x_M):     [2.0, -3.0, 0.0, 4.0]
+beta hat (x_M hat):  [2.0655, -2.9438, -0.0669, 4.0426]
+f(1) = sum of beta hat (c = 3 in the first row of C): 3.0974
+f&#39;(t_s) at t_s = ±0.5: [0.155, 0.0213]
+share of points with the known sign of f&#39;&#39;(t_i): 1.0
+Estimator Configuration:
+  Generalized inverse:   Moore-Penrose
+  Iterations (r):                    1
+  Tolerance:                 1.490e-08
+  Final correction:               true
+  Regularization (α):           1.0000
+  Bounds (x):                     none
+  Slack sign (S ≥ 0):             true
+  Column scaling:                false
+  Fixed variables:                   0
+
+Numerical Stability:
+  kappaC:                     497.9235
+  kappaB:                      13.3661
+  kappaA:                     767.1142
+  rank:                            104
+
+Goodness of Fit:
+  r2_partial:                   0.6526
+  nrmse:                        0.2965
+  nrmse_partial:                0.5894
+  z_lower:        min=-4185.0617  max=  -11.6056  mean=-2036.3339  sd= 1241.5730
+  z_upper:        min=   11.4719  max= 4233.8401  mean= 2059.9516  sd= 1256.1901
+  x_lower:        min= -693.6863  max=  -11.6056  mean= -392.6876  sd=  289.4199
+  x_upper:        min=   11.4719  max=  701.7715  mean=  394.2364  sd=  291.3525
+  y_lower:        min=-4185.0617  max=  -19.0978  mean=-2102.0798  sd= 1219.7244
+  y_upper:        min=   19.3204  max= 4233.8401  mean= 2126.5802  sd= 1233.9407
+
+bootstrap, NRMSE_partial: nrmse = 0.5894, mean_null = 0.5968, p_two_sided = 0.4252</code></pre><p>The model rows are the 100 observations; the constraint rows carry the prior information: f(1) = 3 (the row of ones), the signs of the curvature f&#39;&#39;(t_i) (negative for t_i &lt; 0, positive for t_i &gt; 0) and the stationary points f&#39;(±0.5) = 0. Like all rows of <code>A</code>, the constraint rows are fitted in least squares together with the observations rather than imposed (f(1) = 3.0974, f&#39;(t_s) = (0.155, 0.0213)).</p><p>With <code>slack_sign = true</code>, the curvature rows are inequalities: a row whose sign holds is free, since its slack takes up the gap, and a violated row becomes a least-squares row with its slack fixed at 0 (here, all points have the known sign, so no slack is fixed). Without <code>slack_sign</code>, the slacks are free, and the curvature rows have no effect (Example 3).</p><h2 id="2-ap-tm-with-non-negativity-bounds"><a class="docs-heading-anchor" href="#2-ap-tm-with-non-negativity-bounds">2. AP (TM) with Non-Negativity Bounds</a><a id="2-ap-tm-with-non-negativity-bounds-1"></a><a class="docs-heading-anchor-permalink" href="#2-ap-tm-with-non-negativity-bounds" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels
+
+# AP (TM), based on known row and column sums of X ∈ ℝ^{3×3}, X to be estimated
+
+# model
+m, p     = 3, 3                                              # dimensions of X
+b        = [1, 10, 10,                                       # row sums
+            1, 10, 10]                                       # column sums
+model_u  = clsp(problem = &quot;ap&quot;, b = b, m = m, p = p)         # x unbounded
+model_b  = clsp(problem = &quot;ap&quot;, b = b, m = m, p = p,
+                bounds = (0, nothing))                       # x ≥ 0
+
+# results
+println(&quot;X hat (unbounded):&quot;)
+display(round.(model_u.x; digits = 4))
+println(&quot;X hat (bounds = (0, nothing)):&quot;)
+display(round.(model_b.x; digits = 4))
+println(&quot;fixed components of z: &quot;, findall(model_b.fixed),
+        &quot; at pass &quot;, model_b.fixed_at[model_b.fixed])
+println(&quot;row sums:    &quot;, round.(vec(sum(model_b.x; dims = 2)); digits = 4))
+println(&quot;column sums: &quot;, round.(vec(sum(model_b.x; dims = 1)); digits = 4))
+println(&quot;residual:    &quot;, round(model_b.residual; digits = 6))</code></pre><p>Output:</p><pre><code class="language-text hljs">X hat (unbounded):
+3×3 Matrix{Float64}:
+ -1.6667  1.3333  1.3333
+  1.3333  4.3333  4.3333
+  1.3333  4.3333  4.3333
+X hat (bounds = (0, nothing)):
+3×3 Matrix{Float64}:
+ 0.0  0.5   0.5
+ 0.5  4.75  4.75
+ 0.5  4.75  4.75
+fixed components of z: [1] at pass [1]
+row sums:    [1.0, 10.0, 10.0]
+column sums: [1.0, 10.0, 10.0]
+residual:    0.0</code></pre><p>Without bounds, the minimum-norm estimate contains a negative cell (x[1, 1] = −1.6667). With <code>bounds = (0, nothing)</code>, x[1, 1] (component 1 of z) is fixed at 0 in the first pass of Step 1 and the remaining cells are re-estimated, so that the estimate is non-negative and reproduces the row and column sums [1, 10, 10] exactly. Step 2 (with the default α = 1) returns the same matrix here, which is the minimum-norm non-negative solution of the row and column sums.</p><h2 id="3-inequality-constraints-via-s-and-slack_sign"><a class="docs-heading-anchor" href="#3-inequality-constraints-via-s-and-slack_sign">3. Inequality Constraints via <code>S</code> and <code>slack_sign</code></a><a id="3-inequality-constraints-via-s-and-slack_sign-1"></a><a class="docs-heading-anchor-permalink" href="#3-inequality-constraints-via-s-and-slack_sign" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Random, Printf
+
+# CMLS (RP) with an inequality restriction beta_1 + beta_2 ≤ 1 encoded in S
+
+rng      = Xoshiro(1)
+
+# sample (dataset)
+k        = 50                       # number of observations
+D        = [ones(k) randn(rng, k)]  # constant, regressor ~ N(0,1)
+b_true   = [0.8, 0.6]               # beta_1 + beta_2 = 1.4
+y        = D * b_true .+ 0.1 .* randn(rng, k)
+
+# model: beta_1 + beta_2 + s = 1, where S_11 = +1 encodes ≤ if s ≥ 0
+C        = [1.0 1.0]
+S        = fill(1.0, 1, 1)
+for (label, w, ss) in [(&quot;free slack     &quot;, 1.0, false),
+                       (&quot;s ≥ 0          &quot;, 1.0, true),
+                       (&quot;s ≥ 0, row x1e3&quot;, 1.0e3, true)]
+    model = clsp(problem = &quot;cmls&quot;, C = w .* C, S = w .* S, M = D,
+                 b = [w; y], slack_sign = ss, alpha = 1.0)
+    @printf(&quot;%s: beta hat = %s, sum = %.4f, s = %.4f, kappaA = %.1f\n&quot;, label,
+            round.(vec(model.x); digits = 4), sum(model.x), model.y[1],
+            model.kappaA)
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">free slack     : beta hat = [0.8257, 0.5935], sum = 1.4191, s = -0.4191, kappaA = 8.1
+s ≥ 0          : beta hat = [0.8163, 0.5852], sum = 1.4016, s = 0.0000, kappaA = 8.1
+s ≥ 0, row x1e3: beta hat = [0.6028, 0.3972], sum = 1.0000, s = 0.0000, kappaA = 444.1</code></pre><p>With a free slack, the inequality row is absorbed by s and has no effect: the estimate equals ordinary least squares, and s &lt; 0 means that the row is satisfied as &quot;≥&quot;. With <code>slack_sign = true</code>, s is fixed at 0, and the row becomes an equality least-squares row on its violated side, which pulls the sum toward 1 but is traded off against the 50 model rows. Scaling the row by a large weight makes it nearly binding (sum ≈ 1), at the cost of a larger κ(<code>A</code>): a penalty approach, not a hard constraint.</p><h2 id="4-step-2-α-ρ-residual-and-status"><a class="docs-heading-anchor" href="#4-step-2-α-ρ-residual-and-status">4. Step 2: α, ρ, Residual and Status</a><a id="4-step-2-α-ρ-residual-and-status-1"></a><a class="docs-heading-anchor-permalink" href="#4-step-2-α-ρ-residual-and-status" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Printf
+
+# AP (TM) with inconsistent totals (row sums: 21, column sums: 22) and x ≥ 0
+
+b        = [1.0, 10, 10,            # row sums
+            1, 10, 11]              # column sums
+local model
+for alpha in (0.0, 0.5, 1.0)        # Lasso, Elastic Net, Ridge
+    global model = clsp(problem = &quot;ap&quot;, b = b, m = 3, p = 3,
+                        bounds = (0, nothing), alpha = alpha)
+    st    = model.status
+    println(&quot;alpha = $alpha: step1 = $(st[&quot;step1&quot;]), final = $(st[&quot;final&quot;]), &quot;,
+            &quot;solver = $(st[&quot;solver&quot;]), &quot;,
+            &quot;bound_error ≤ tol_v: $(st[&quot;bound_error&quot;] &lt;= st[&quot;tol_v&quot;])&quot;)
+    @printf(&quot;  rho = %.4f, residual = %.4f\n&quot;, model.rho, model.residual)
+    display(round.(model.x; digits = 4)); println()
+end
+println(&quot;anchor zhat0 (unbounded Step 1 estimate):&quot;)
+display(round.(permutedims(reshape(model.zhat0[1:9], 3, 3));
+               digits = 4)); println()</code></pre><p>Output:</p><pre><code class="language-text hljs">alpha = 0.0: step1 = converged, final = optimal, solver = CLARABEL, bound_error ≤ tol_v: true
+  rho = 0.4082, residual = 0.4082
+3×3 Matrix{Float64}:
+ 0.0     0.4544  0.7123
+ 0.4167  4.6895  5.0605
+ 0.4167  4.6895  5.0605
+
+alpha = 0.5: step1 = converged, final = optimal, solver = CLARABEL, bound_error ≤ tol_v: true
+  rho = 0.4082, residual = 0.4082
+3×3 Matrix{Float64}:
+ 0.0     0.4167  0.75
+ 0.4167  4.7083  5.0417
+ 0.4167  4.7083  5.0417
+
+alpha = 1.0: step1 = converged, final = optimal, solver = OSQP, bound_error ≤ tol_v: true
+  rho = 0.4082, residual = 0.4082
+3×3 Matrix{Float64}:
+ 0.0     0.4167  0.75
+ 0.4167  4.7083  5.0417
+ 0.4167  4.7083  5.0417
+
+anchor zhat0 (unbounded Step 1 estimate):
+3×3 Matrix{Float64}:
+ -1.7222  1.2778  1.6111
+  1.2778  4.2778  4.6111
+  1.2778  4.2778  4.6111</code></pre><p>The row sums (21) and the column sums (22) cannot both be met, so the smallest achievable residual under x ≥ 0 is ρ = 0.4082, which all three values of α attain (<code>residual</code> = <code>rho</code>); α only selects among the equally well-fitting non-negative solutions by their L1 and/or L2 distance to the unbounded anchor <code>zhat0</code>. The Lasso minimizer is not unique here: many tables attain the smallest L1 distance (‖z − zhat0‖₁ = 6.8889, attained also by the Elastic Net and Ridge solution), and Clarabel, the default solver for α = 0, returns one of them (CLSPModels.jl 1.0.0, rclsp 3.1.0 and pyclsp 5.1.0 return the one shown; rclsp 3.0.1 returned another). The printed Lasso table is therefore one possible solution and can differ between versions, solvers and platforms; ρ and the L1 distance do not.</p><p><code>status</code> reports:</p><ul><li>the outcome of the bounded first step (<code>&quot;step1&quot;</code>), the source of w* (<code>&quot;rho&quot;</code>) and the largest KKT violation of the first step (<code>&quot;kkt_error&quot;</code>);</li><li>the second-step outcome (<code>&quot;final&quot;</code>), the solver used (<code>&quot;solver&quot;</code>), the reasons of the retries (<code>&quot;retry&quot;</code>, <code>nothing</code> here) and whether the solution was polished (<code>&quot;polish&quot;</code>);</li><li>the largest bound violation of z (<code>&quot;bound_error&quot;</code>) and the achieved error ‖<code>A</code>_k z − w*‖₂ (<code>&quot;eq_error&quot;</code>, in the units of <code>b</code>).</li></ul><p>The bound violation of each variable is compared with its own size and each row of <code>eq_error</code> with its own terms (units of <code>b</code>), whereas <code>tol_v</code> (units of z) bounds the error in the solution space (see <a href="../method/#solvers-and-verification">Solvers and Verification</a> and the <code>status</code> entry of <a href="../reference/#the-clspmodel">the <code>CLSPModel</code></a>), so an <em>&quot;optimal&quot;</em> status may come with <code>eq_error</code> &gt; <code>tol_v</code> when <code>C</code> and <code>b</code> carry large units.</p><h2 id="5-diagnostics-summary-corr-ttest"><a class="docs-heading-anchor" href="#5-diagnostics-summary-corr-ttest">5. Diagnostics: <code>summary()</code>, <code>corr()</code>, <code>ttest()</code></a><a id="5-diagnostics-summary-corr-ttest-1"></a><a class="docs-heading-anchor-permalink" href="#5-diagnostics-summary-corr-ttest" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Random, Printf
+
+# CMLS (RP) with three linear restrictions on beta, followed by diagnostics
+
+rng      = Xoshiro(42)
+
+# sample (dataset)
+k        = 40                          # number of observations
+D        = [ones(k) randn(rng, k, 2)]  # constant, regressors ~ N(0,1)
+b_true   = [1.0, 0.7, 0.3]
+y        = D * b_true .+ 0.5 .* randn(rng, k)
+
+# model
+C        = [0.0 1.0 1.0                # beta_2 + beta_3 = 1
+            1.0 1.0 0.0                # beta_1 + beta_2 = 1.7
+            1.0 1.0 1.0]               # beta_1 + beta_2 + beta_3 = 2
+model    = clsp(problem = &quot;cmls&quot;, C = C, M = D, b = [1.0; 1.7; 2.0; y],
+                alpha = 1.0)
+
+# results
+println(&quot;beta hat:     &quot;, round.(vec(model.x); digits = 4))
+println(&quot;C * beta hat: &quot;, round.(C * vec(model.x); digits = 4))
+
+println(&quot;Correlogram:&quot;)
+cr       = corr(model)                 # one refit per C row
+for kw in keys(cr)
+    v = cr[kw]
+    println(rpad(&quot;  $kw&quot;, 15),
+            eltype(v) &lt;: AbstractFloat ? round.(v; digits = 4) : v)
+end
+println(&quot;rows with RMSA_i ≥ 0.7: &quot;, corr(model; threshold = 0.7).constraint)
+
+display(summary(model))                # includes RMSA after corr()
+
+for (label, kw) in [(&quot;bootstrap, NRMSE         &quot;, (;)),
+                    (&quot;bootstrap, NRMSE_partial &quot;, (partial = true,)),
+                    (&quot;simulation, NRMSE_partial&quot;, (partial = true,
+                                                   simulate = true)),
+                    (&quot;simulation (uniform)     &quot;, (partial = true,
+                                                   simulate = true,
+                                                   distribution = &quot;uniform&quot;)),
+                    (&quot;simulation (Laplace)     &quot;, (partial = true,
+                                                   simulate = true,
+                                                   distribution = &quot;laplace&quot;))]
+    res = ttest(model; sample_size = 50, seed = 42, kw...)
+    @printf(&quot;%s: nrmse = %.4f, mean_null = %.4f, p_two_sided = %.4g\n&quot;,
+            label, res.nrmse, res.mean_null, res.p_two_sided)
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">beta hat:     [0.9988, 0.7115, 0.3967]
+C * beta hat: [1.1082, 1.7103, 2.107]
+Correlogram:
+  constraint   [1, 2, 3]
+  rmsa_i       [0.677, 0.677, 0.8165]
+  rmsa_dkappaC [-2.6029, -2.6029, -4.0964]
+  rmsa_dkappaB [-1.9109, -1.9874, -3.3501]
+  rmsa_dkappaA [0.0002, -0.0172, 0.0035]
+  rmsa_dnrmse  [-0.0003, 0.0031, 0.0064]
+  rmsa_dzhat   [0.0023, 0.0003, 0.0044]
+  rmsa_dz      [0.0023, 0.0003, 0.0044]
+  rmsa_dx      [0.0023, 0.0003, 0.0044]
+  rmsa         0.7265
+  failures     0
+rows with RMSA_i ≥ 0.7: [3]
+Estimator Configuration:
+  Generalized inverse:   Moore-Penrose
+  Iterations (r):                    1
+  Tolerance:                 1.490e-08
+  Final correction:               true
+  Regularization (α):           1.0000
+  Bounds (x):                     none
+  Slack sign (S ≥ 0):            false
+  Column scaling:                false
+  Fixed variables:                   0
+
+Numerical Stability:
+  kappaC:                       5.8284
+  kappaB:                       5.2170
+  kappaA:                       1.2260
+  rank:                              3
+  rmsa:                         0.7265
+  i:              min=    0.6770  max=    0.8165  mean=    0.7235  sd=    0.0805
+  dkappaC:        min=   -4.0964  max=   -2.6029  mean=   -3.1007  sd=    0.8622
+  dkappaB:        min=   -3.3501  max=   -1.9109  mean=   -2.4161  sd=    0.8097
+  dkappaA:        min=   -0.0172  max=    0.0035  mean=   -0.0045  sd=    0.0111
+  dnrmse:         min=   -0.0003  max=    0.0064  mean=    0.0031  sd=    0.0034
+  dzhat:          min=    0.0003  max=    0.0044  mean=    0.0024  sd=    0.0021
+  dz:             min=    0.0003  max=    0.0044  mean=    0.0024  sd=    0.0021
+  dx:             min=    0.0003  max=    0.0044  mean=    0.0024  sd=    0.0021
+
+Goodness of Fit:
+  r2_partial:                   0.7184
+  nrmse:                        0.5211
+  nrmse_partial:                0.5307
+  z_lower:        min=    0.2301  max=    0.5794  mean=    0.4074  sd=    0.1747
+  z_upper:        min=    0.5633  max=    1.4182  mean=    0.9973  sd=    0.4276
+  x_lower:        min=    0.2301  max=    0.5794  mean=    0.4074  sd=    0.1747
+  x_upper:        min=    0.5633  max=    1.4182  mean=    0.9973  sd=    0.4276
+  y_lower:        min=       NaN  max=       NaN  mean=       NaN  sd=       NaN
+  y_upper:        min=       NaN  max=       NaN  mean=       NaN  sd=       NaN
+
+bootstrap, NRMSE         : nrmse = 0.5211, mean_null = 0.5171, p_two_sided = 0.5657
+bootstrap, NRMSE_partial : nrmse = 0.5307, mean_null = 0.5390, p_two_sided = 0.174
+simulation, NRMSE_partial: nrmse = 0.5307, mean_null = 0.9696, p_two_sided = 3.642e-28
+simulation (uniform)     : nrmse = 0.5307, mean_null = 1.0083, p_two_sided = 2.438e-60
+simulation (Laplace)     : nrmse = 0.5307, mean_null = 0.9809, p_two_sided = 2.355e-68</code></pre><p>The constraint rows are least-squares rows, so the estimate does not satisfy the restrictions exactly (<code>C * beta hat</code>). <code>corr()</code> refits the model without each constraint row in turn, returns the correlogram with the total RMSA and adds the RMSA block to <code>summary()</code>; <code>threshold = 0.7</code> limits the output to the rows with RMSA_i ≥ 0.7.</p><p>The bootstrap t-tests have null means close to the observed values by construction; the simulated tests compare the observed NRMSE_partial with the one obtained when <code>b</code>_M is noise (by default, N(0, 1); <code>distribution = &quot;uniform&quot;</code>: uniform on [−1, 1); <code>&quot;laplace&quot;</code>: the Laplace distribution with scale 1).</p><h2 id="6-choosing-α-by-cross-validation-cv_alpha"><a class="docs-heading-anchor" href="#6-choosing-α-by-cross-validation-cv_alpha">6. Choosing α by Cross-Validation: <code>cv_alpha()</code></a><a id="6-choosing-α-by-cross-validation-cv_alpha-1"></a><a class="docs-heading-anchor-permalink" href="#6-choosing-α-by-cross-validation-cv_alpha" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Random, Logging, Statistics
+
+# AP (TM) 4×4 with known totals and 8 noisy known cells, α chosen by
+# cross-validation
+
+rng      = Xoshiro(7)
+
+# data: true X with empty cells, its row and column sums and 8 known cells
+m, p     = 4, 4                                          # dimensions of X
+X_true   = 3 .* rand(rng, m, p)
+X_true[rand(rng, m, p) .&lt; 0.3] .= 0.0                    # empty cells
+cells    = randperm(rng, m * p)[1:8]                     # known cells
+M        = [Float64(j == c) for c in cells, j in 1:m*p]  # selection rows
+draw_b() = [vec(sum(X_true; dims = 2));                  # row sums
+            vec(sum(X_true; dims = 1));                  # column sums
+            vec(permutedims(X_true))[cells] .+           # noisy cells
+            0.3 .* randn(rng, 8)]
+
+# not informative: without bounds, Step 2 returns zhat for every α (no refits)
+model    = clsp(problem = &quot;ap&quot;, m = m, p = p, M = M, b = draw_b())
+res      = with_logger(NullLogger()) do                  # &quot;not informative&quot;
+    cv_alpha(model; folds = 4, seed = 7)
+end
+println(&quot;unbounded: &quot;, res.informative, &quot; - &quot;, res.reason)
+
+# x ≥ 0: a small Monte Carlo study, α chosen by 4-fold CV in each replication
+selected, informative, err_cv, err_1 = Float64[], 0, Float64[], Float64[]
+for rep in 1:20
+    local model = clsp(problem = &quot;ap&quot;, m = m, p = p, M = M, b = draw_b(),
+                 bounds = (0, nothing))                  # α = 1 (default)
+    local x_1   = copy(model.x)
+    local res   = with_logger(NullLogger()) do
+        cv_alpha(model; folds = 4, seed = rep, refit = true)  # best α
+    end
+    if res.informative &amp;&amp; informative == 0               # first informative
+        println(&quot;x ≥ 0, replication $rep: &quot;, res.reason)
+        println(&quot;  alpha:        &quot;, res.alpha)
+        println(&quot;  cv_rmse_mean: &quot;, round.(res.cv_rmse_mean; digits = 4))
+        println(&quot;  best:         &quot;, res.best)
+    end
+    global informative += res.informative
+    push!(selected, model.alpha)
+    push!(err_cv, sqrt(mean((model.x .- X_true) .^ 2)))
+    push!(err_1,  sqrt(mean((x_1 .- X_true) .^ 2)))
+end
+println(&quot;informative replications: &quot;, informative, &quot; of 20&quot;)
+println(&quot;selected α: &quot;, join([&quot;$a =&gt; $(count(==(a), selected))&quot;
+                              for a in sort(unique(selected))], &quot;, &quot;))
+println(&quot;RMSE of X hat: α by CV = &quot;, round(mean(err_cv); digits = 4),
+        &quot;, α = 1 = &quot;, round(mean(err_1); digits = 4))</code></pre><p>Output:</p><pre><code class="language-text hljs">unbounded: false - no bounds or slack signs and a diagonal Z, Step 2 returns zhat for every α
+x ≥ 0, replication 1: smallest mean RMSE
+  alpha:        [0.0, 0.25, 0.5, 0.75, 1.0]
+  cv_rmse_mean: [0.7705, 0.7705, 0.7705, 0.7705, 0.7713]
+  best:         0.0
+informative replications: 17 of 20
+selected α: 0.0 =&gt; 8, 0.25 =&gt; 3, 0.5 =&gt; 1, 0.75 =&gt; 1, 1.0 =&gt; 7
+RMSE of X hat: α by CV = 0.3204, α = 1 = 0.3193</code></pre><p>Without bounds, <code>cv_alpha()</code> makes no refit: the second step returns zhat for every α, so the folds cannot distinguish them, and the result is marked as not informative with <code>best</code> = 1 (a warning, silenced here).</p><p>With x ≥ 0, α can change the estimate, but only in the directions left free by the totals, the known cells and the bounds; here, the result is informative in 17 of 20 replications, but the mean RMSEs differ only slightly, and the α selected by cross-validation does not improve the estimate of X over the default α = 1 (mean RMSE 0.3204 vs. 0.3193). The choice can rest on rounding: in replication 1, the scores of α = 0, 0.25, 0.5 and 0.75 agree to four digits, so another α may be selected on another platform or BLAS, and the counts of <code>selected α</code> can differ by one or two.</p><p>In a simulation, <code>informative</code> and <code>reason</code> should be recorded together with <code>best</code>, since a result that is not informative returns α = 1 by construction.</p><h2 id="7-subspace-restriction-with-z"><a class="docs-heading-anchor" href="#7-subspace-restriction-with-z">7. Subspace Restriction with <code>Z</code></a><a id="7-subspace-restriction-with-z-1"></a><a class="docs-heading-anchor-permalink" href="#7-subspace-restriction-with-z" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Random, Printf
+
+# Linear regression with 4 regressors, the 4th coefficient excluded by a
+# diagonal Z
+
+rng      = Xoshiro(3)
+
+# sample (dataset)
+k        = 30                          # number of observations
+D        = [ones(k) randn(rng, k, 3)]  # constant, regressors ~ N(0,1)
+y        = D * [1.0, 0.5, -0.5, 0.0] .+ 0.2 .* randn(rng, k)
+
+# model: M = D only (a general problem without C rows)
+Z        = [1.0 0 0 0; 0 1 0 0; 0 0 1 0; 0 0 0 0]  # Z_44 = 0 excludes x_4
+model_I  = clsp(M = D, b = y)                       # Z = I (Moore-Penrose)
+model_Z  = clsp(M = D, b = y, Z = Z)                # Bott-Duffin
+ols      = D[:, 1:3] \ y                            # OLS without column 4
+
+# results
+for (label, model) in [(&quot;Z = I               &quot;, model_I),
+                       (&quot;Z = diag(1, 1, 1, 0)&quot;, model_Z)]
+    @printf(&quot;%s: x = %s, rank = %d, residual = %.4f, inverse = %s\n&quot;, label,
+            round.(vec(model.x); digits = 4), model.rank, model.residual,
+            summary(model)[&quot;inverse&quot;])
+end
+println(&quot;OLS on columns 1-3  : x = &quot;, round.(ols; digits = 4))</code></pre><p>Output:</p><pre><code class="language-text hljs">Z = I               : x = [1.0189, 0.5542, -0.497, 0.0021], rank = 4, residual = 0.9892, inverse = Moore-Penrose
+Z = diag(1, 1, 1, 0): x = [1.0195, 0.5543, -0.4966, 0.0], rank = 3, residual = 0.9892, inverse = Bott-Duffin
+OLS on columns 1-3  : x = [1.0195, 0.5543, -0.4966]</code></pre><p>A diagonal <code>Z</code> with <code>Z</code>_jj = 0 excludes component j of z from the estimation: x_4 is exactly 0, the effective rank drops from 4 to 3 and the other coefficients equal the ordinary least-squares estimate without the fourth column.</p><h2 id="8-residual-sign-refinement-r-1"><a class="docs-heading-anchor" href="#8-residual-sign-refinement-r-1">8. Residual-Sign Refinement (<code>r</code> &gt; 1)</a><a id="8-residual-sign-refinement-r-1-1"></a><a class="docs-heading-anchor-permalink" href="#8-residual-sign-refinement-r-1" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, LinearAlgebra, Printf
+
+# General problem: the constraint row x_1 + x_2 = 1 conflicts with the model
+# rows x_1 = 1, x_2 = 2
+
+C        = [1.0 1.0]                # x_1 + x_2 = 1
+M        = Matrix(1.0I, 2, 2)       # x_1 = 1, x_2 = 2
+b        = [1.0, 1.0, 2.0]
+for r in (1, 3, 10)
+    model = clsp(C = C, M = M, b = b, r = r)
+    @printf(&quot;r = %-2d: iterations = %d, x = %s, y_res = %s, C x = %.4f\n&quot;, r,
+            model.r, round.(vec(model.x); digits = 4),
+            round.(vec(model.y); digits = 4), (C * vec(model.x))[1])
+    @printf(&quot;        nrmse = %.4f, nrmse_partial = %.4f, step1 = %s\n&quot;,
+            model.nrmse, model.nrmse_partial, model.status[&quot;step1&quot;])
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">r = 1 : iterations = 1, x = [0.3333, 1.3333], y_res = Float64[], C x = 1.6667
+        nrmse = 1.4142, nrmse_partial = 1.3333, step1 = converged
+r = 3 : iterations = 3, x = [0.25, 0.75], y_res = [-0.75, -1.25], C x = 1.0000
+        nrmse = 0.0000, nrmse_partial = 2.0616, step1 = converged
+r = 10: iterations = 3, x = [0.25, 0.75], y_res = [-0.75, -1.25], C x = 1.0000
+        nrmse = 0.0000, nrmse_partial = 2.0616, step1 = converged</code></pre><p>With <code>r</code> = 1, all three rows are fitted in least squares, and the constraint row is not met (<code>C x</code> = 1.6667). With <code>r</code> &gt; 1, the residual slacks <code>Q</code> absorb the misfit of the model rows: the constraint row is met exactly, <code>nrmse</code> of the augmented system is 0 and <code>nrmse_partial</code> of the model rows increases. The iteration stops after 3 iterations, when the NRMSE no longer changes, also for <code>r</code> = 10 (<code>model.r</code>).</p><h2 id="9-truncation-of-small-singular-values-rcond"><a class="docs-heading-anchor" href="#9-truncation-of-small-singular-values-rcond">9. Truncation of Small Singular Values: <code>rcond</code></a><a id="9-truncation-of-small-singular-values-rcond-1"></a><a class="docs-heading-anchor-permalink" href="#9-truncation-of-small-singular-values-rcond" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Printf
+
+# General problem with two nearly collinear constraint rows (singular values
+# ≈ 2 and 5e-7)
+
+C        = [1.0 1.0
+            1.0 1.0 + 1e-6]
+b        = [2.0, 2.001]
+for (label, rcond) in [(&quot;default&quot;, nothing),  # cutoff sqrt(max(size(A))·eps)
+                       (&quot;1e-4   &quot;, 1e-4)]     # cutoff 1e-4·σ_max
+    model = clsp(C = C, b = b, rcond = rcond)
+    @printf(&quot;rcond = %s: rank = %d, sv_discarded = %s, x = %s\n&quot;, label,
+            model.rank, model.sv_discarded, round.(vec(model.x); digits = 4))
+    @printf(&quot;  rho = %.6f, residual = %.6f, kappaA = %.4g\n&quot;,
+            model.rho, model.residual, model.kappaA)
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">rcond = default: rank = 2, sv_discarded = Float64[], x = [-998.0, 1000.0]
+  rho = 0.000000, residual = 0.000000, kappaA = 4e+06
+rcond = 1e-4   : rank = 1, sv_discarded = [4.999998749253786e-7], x = [1.0002, 1.0003]
+  rho = 0.000706, residual = 0.000706, kappaA = 4e+06</code></pre><p>With the default cutoff, the small singular value 5·10⁻⁷ is kept, and the exact solution x = (−998, 1000) of the nearly singular system is returned (ρ = 0). With <code>rcond = 1e-4</code>, the singular value is discarded (<code>rank</code> = 1, <code>sv_discarded</code>), and x ≈ (1, 1) is the minimum-norm solution of the truncated system, with ρ = 0.000706 &gt; 0. <code>kappaA</code> is computed from <code>A</code> itself and is not affected by <code>rcond</code>.</p><h2 id="10-ap-tm-with-grouped-totals-and-a-zero-diagonal"><a class="docs-heading-anchor" href="#10-ap-tm-with-grouped-totals-and-a-zero-diagonal">10. AP (TM) with Grouped Totals and a Zero Diagonal</a><a id="10-ap-tm-with-grouped-totals-and-a-zero-diagonal-1"></a><a class="docs-heading-anchor-permalink" href="#10-ap-tm-with-grouped-totals-and-a-zero-diagonal" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels
+
+# AP (TM) 4×4 with grouped totals: sums of row pairs (i = 2) and column
+# pairs (j = 2)
+
+b        = [10.0, 20,               # sums of rows 1-2 and 3-4
+            12, 20]                 # sums of columns 1-2 and 3-4
+model    = clsp(problem = &quot;ap&quot;, m = 4, p = 4, i = 2, j = 2, b = b)
+println(&quot;C rows x columns: &quot;, model.C_idx)
+println(&quot;X hat (grouped totals, unbounded):&quot;)
+display(round.(model.x; digits = 4)); println()
+
+# AP (TM) 3×3 with x ≥ 0: a zero diagonal as soft model rows vs. exact
+# zeros via bounds
+b        = [10.0, 1, 1,                                # row sums
+            10, 1, 1]                                  # column sums
+model_s  = clsp(problem = &quot;ap&quot;, m = 3, p = 3, b = b, bounds = (0, nothing),
+                zero_diagonal = true)                  # soft x_kk = 0
+lohi     = [r == c ? (0, 0) : (0, nothing)             # exact x_kk = 0
+            for r in 1:3 for c in 1:3]
+model_h  = clsp(problem = &quot;ap&quot;, m = 3, p = 3, b = b, bounds = lohi)
+for (label, model) in [(&quot;zero_diagonal = true&quot;, model_s),
+                       (&quot;bounds lo = hi = 0  &quot;, model_h)]
+    println(label, &quot;:&quot;)
+    display(round.(model.x; digits = 4)); println()
+    println(&quot;  row sums: &quot;, round.(vec(sum(model.x; dims = 2)); digits = 4),
+            &quot; column sums: &quot;, round.(vec(sum(model.x; dims = 1)); digits = 4))
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">C rows x columns: (4, 16)
+X hat (grouped totals, unbounded):
+4×4 Matrix{Float64}:
+ 0.8125  0.8125  1.8125  1.8125
+ 0.8125  0.8125  1.8125  1.8125
+ 2.0625  2.0625  3.0625  3.0625
+ 2.0625  2.0625  3.0625  3.0625
+
+zero_diagonal = true:
+3×3 Matrix{Float64}:
+ 3.2  2.6  2.6
+ 2.6  0.0  0.0
+ 2.6  0.0  0.0
+
+  row sums: [8.4, 2.6, 2.6] column sums: [8.4, 2.6, 2.6]
+bounds lo = hi = 0  :
+3×3 Matrix{Float64}:
+ 0.0     3.6667  3.6667
+ 3.6667  0.0     0.0
+ 3.6667  0.0     0.0
+
+  row sums: [7.3333, 3.6667, 3.6667] column sums: [7.3333, 3.6667, 3.6667]</code></pre><p>With <code>i</code> = <code>j</code> = 2, <code>C</code> consists of two row-pair sums and two column-pair sums (4 rows for 16 cells); the inconsistent totals (30 vs. 32) are fitted in least squares. In the 3 × 3 problem, <code>zero_diagonal = true</code> adds the rows x_kk = 0 as model rows, which are traded off against the totals (x_11 = 3.2); exact zeros require bounds with lo = hi = 0 on the diagonal cells.</p><h2 id="11-reading-the-results"><a class="docs-heading-anchor" href="#11-reading-the-results">11. Reading the Results</a><a id="11-reading-the-results-1"></a><a class="docs-heading-anchor-permalink" href="#11-reading-the-results" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Random, Printf
+
+# CMLS (RP) with non-negative coefficients and a (soft) sum of 1, followed
+# by the results
+
+rng      = Xoshiro(11)
+
+# sample (dataset)
+k        = 25                       # number of observations
+D        = randn(rng, k, 3)         # regressors ~ N(0,1)
+y        = D * [0.7, 0.4, -0.1] .+ 0.1 .* randn(rng, k)
+
+# model
+model    = clsp(problem = &quot;cmls&quot;, C = ones(1, 3), M = D,
+                b = [1.0; y], bounds = (0, nothing))
+
+# results: the final estimate (x part of z), Step 1 (bounded), Step 1
+# (unbounded, the anchor) and the final working set of Step 1
+println(&quot;x     : &quot;, round.(vec(model.x); digits = 4))
+println(&quot;zhat  : &quot;, round.(model.zhat;   digits = 4))
+println(&quot;zhat0 : &quot;, round.(model.zhat0;  digits = 4))
+println(&quot;fixed : &quot;, findall(model.fixed),
+        &quot; at pass &quot;, model.fixed_at[model.fixed])
+@printf(&quot;rho = %.4f, residual = %.4f, rank = %d of %d\n&quot;,
+        model.rho, model.residual, model.rank, size(model.A, 2))
+for key in (&quot;step1&quot;, &quot;rho&quot;, &quot;final&quot;, &quot;solver&quot;, &quot;retry&quot;, &quot;polish&quot;,
+            &quot;tol_v&quot;, &quot;kkt_error&quot;, &quot;bound_error&quot;, &quot;eq_error&quot;)
+    val  = model.status[key]
+    println(&quot;  &quot;, rpad(key, 12), &quot; &quot;,
+            val isa AbstractFloat ? @sprintf(&quot;%.1e&quot;, val) : val)
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">x     : [0.6482, 0.4283, 0.0]
+zhat  : [0.6482, 0.4283, 0.0]
+zhat0 : [0.6736, 0.4181, -0.1211]
+fixed : [3] at pass [1]
+rho = 0.7133, residual = 0.7133, rank = 3 of 3
+  step1        converged
+  rho          bvls
+  final        optimal
+  solver       OSQP
+  retry        nothing
+  polish       true
+  tol_v        7.9e-05
+  kkt_error    1.0e-15
+  bound_error  0.0e+00
+  eq_error     0.0e+00</code></pre><table><tr><th style="text-align: left">Field</th><th style="text-align: left">Meaning</th></tr><tr><td style="text-align: left"><code>x</code></td><td style="text-align: left">final estimate of the unknowns, the first n components of <code>z</code> (an <code>m</code> × <code>p</code> matrix for AP (TM) problems); the slacks are in <code>y</code></td></tr><tr><td style="text-align: left"><code>zhat</code></td><td style="text-align: left">Step 1 estimate; with <code>bounds</code> or <code>slack_sign</code>, a bounded least-squares minimizer on <code>A</code>_k (here equal to <code>x</code>: with full column rank, the bounded least-squares minimizer is unique, so Step 2 has no other solution to choose)</td></tr><tr><td style="text-align: left"><code>zhat0</code></td><td style="text-align: left">unbounded Step 1 estimate <code>A</code>_k⁺<code>b</code>, the anchor of Step 2 (here, it violates the bound: −0.1211)</td></tr><tr><td style="text-align: left"><code>fixed</code>, <code>fixed_at</code></td><td style="text-align: left">components of z in the final working set of Step 1 (fixed at a bound; a free component can also end at a bound) (a <code>Vector{Bool}</code>), and the pass at which they were fixed (0 = free)</td></tr><tr><td style="text-align: left"><code>rho</code></td><td style="text-align: left">‖<code>b</code> − w*‖₂, the smallest residual within the numerical range of <code>A</code> under the bounds (<code>nothing</code> if <code>final = false</code>)</td></tr><tr><td style="text-align: left"><code>residual</code></td><td style="text-align: left">‖<code>b</code> − <code>A</code>z‖₂ of the returned z with the original <code>A</code> (equal to <code>rho</code> unless singular values were discarded)</td></tr><tr><td style="text-align: left"><code>rank</code></td><td style="text-align: left">effective rank of <code>A</code>·<code>Z</code> (the rank of <code>A</code>_k; of a model split into blocks, the sum over the blocks), out of the number of columns of <code>A</code></td></tr><tr><td style="text-align: left"><code>status[&quot;step1&quot;]</code></td><td style="text-align: left"><em>&quot;converged&quot;</em>, <em>&quot;bvls fallback&quot;</em> (the Clarabel fallback solved the bounded problem) or <em>&quot;not converged: &lt;reason&gt;&quot;</em> (the last feasible point was kept)</td></tr><tr><td style="text-align: left"><code>status[&quot;rho&quot;]</code></td><td style="text-align: left">source of w<em>: *&quot;pinv&quot;</em> (no bounds), <em>&quot;bvls&quot;</em> (bounds) or <em>&quot;skipped&quot;</em> (<code>final = false</code>)</td></tr><tr><td style="text-align: left"><code>status[&quot;final&quot;]</code></td><td style="text-align: left">status of Step 2 (<em>&quot;optimal&quot;</em> or <em>&quot;optimal_inaccurate&quot;</em>, i.e. JuMP&#39;s <code>OPTIMAL</code> or <code>ALMOST_OPTIMAL</code>; <em>&quot;optimal&quot;</em> for a feasible anchor), <em>&quot;fallback: &lt;reason&gt;&quot;</em> (z = zhat) or <em>&quot;skipped&quot;</em></td></tr><tr><td style="text-align: left"><code>status[&quot;solver&quot;]</code>, <code>status[&quot;retry&quot;]</code></td><td style="text-align: left">Step 2 solver actually used (<em>&quot;OSQP&quot;</em> or <em>&quot;CLARABEL&quot;</em>; <em>&quot;none (anchor feasible)&quot;</em> if the feasible anchor was returned without a solver, <em>&quot;none (no equality rows)&quot;</em> if the anchor is not feasible and the canonical system has no rows or no columns, so that the anchor clipped to the bounds is the exact minimizer), and the reasons of the retries of Step 2, separated by &quot;; &quot; (<code>nothing</code> without a retry; see <em>Solver</em> in <a href="../method/#solvers-and-verification">Solvers and Verification</a>)</td></tr><tr><td style="text-align: left"><code>status[&quot;polish&quot;]</code></td><td style="text-align: left">whether the Step 2 solution was polished, i.e. passed the checks of the exact Step 2 solution up to rounding, every row in its own terms (α = 1: on its active set; with a diagonal <code>Z</code>, every α: by the active-set method of <em>Exact polish</em>; <code>false</code> if not applied, rejected or no polished point meets every row; <code>nothing</code> if Step 2 is skipped); within a connected block whose rows differ in scale by more than 10¹², this does not guarantee that its small rows are met</td></tr><tr><td style="text-align: left"><code>status[&quot;tol_v&quot;]</code></td><td style="text-align: left">solution-space tolerance sqrt(<code>tolerance</code>)·s_u of Step 2 in the units of z (s_u: the scale of the unknowns, see <a href="../method/#step-2-convex-correction">Step 2</a>); the bounds and the rows (<code>eq_error</code>) are verified in the size of each variable and the terms of each row instead</td></tr><tr><td style="text-align: left"><code>status[&quot;kkt_error&quot;]</code></td><td style="text-align: left">largest column-weighted KKT violation of zhat on <code>A</code>_k (on convergence, each violation is at most its tolerance tol_j; see Step 1); without bounds or signed slacks, the unweighted max|<code>A</code>_kᵀ(<code>A</code>_k zhat0 − <code>b</code>)|</td></tr><tr><td style="text-align: left"><code>status[&quot;scale&quot;]</code></td><td style="text-align: left">whether the columns were scaled (<code>scale = true</code>; <code>kkt_error</code> and <code>eq_error</code> are then computed in u = D⁻¹z)</td></tr><tr><td style="text-align: left"><code>status[&quot;bound_error&quot;]</code>, <code>status[&quot;eq_error&quot;]</code></td><td style="text-align: left">largest bound violation of the returned z, and ‖<code>A</code>_k z − w*‖₂</td></tr></table><p>Values at the level of rounding errors (<code>kkt_error</code>, <code>eq_error</code>) differ across platforms. A fit is usable as intended if <code>status[&quot;step1&quot;]</code> is <em>&quot;converged&quot;</em> or <em>&quot;bvls fallback&quot;</em> and <code>status[&quot;final&quot;]</code> does not start with <em>&quot;fallback&quot;</em>; this is the check applied to the refits of <code>corr()</code>, <code>ttest(model; simulate = true)</code> and <code>cv_alpha()</code>.</p><h2 id="12-column-scaling-scale"><a class="docs-heading-anchor" href="#12-column-scaling-scale">12. Column Scaling: <code>scale</code></a><a id="12-column-scaling-scale-1"></a><a class="docs-heading-anchor-permalink" href="#12-column-scaling-scale" title="Permalink"></a></h2><pre><code class="language-julia hljs">using CLSPModels, Printf
+
+# General problem: one budget row whose columns differ in magnitude by a
+# factor of 1000
+
+C        = [1000.0 1.0]             # 1000·x_1 + x_2 = 1000
+b        = [1000.0]                 # (two goods priced 1000 and 1)
+for scale in (false, true)
+    model = clsp(C = C, b = b, scale = scale)
+    x     = vec(model.x)
+    @printf(&quot;scale = %-5s: x = %s, C_j·x_j = %s, residual = %.1e, \
+             status[\&quot;scale\&quot;] = %s\n&quot;,
+            scale, round.(x; digits = 6), round.(vec(C) .* x; digits = 4),
+            model.residual, model.status[&quot;scale&quot;])
+end
+
+# with bounds: at most 300 units of good 2
+for scale in (false, true)
+    model = clsp(C = C, b = b, bounds = [(0, nothing), (0, 300)],
+                 scale = scale)
+    x     = vec(model.x)
+    @printf(&quot;scale = %-5s, 0 ≤ x_2 ≤ 300: x = %s, C_j·x_j = %s, final = %s\n&quot;,
+            scale, round.(x; digits = 6), round.(vec(C) .* x; digits = 4),
+            model.status[&quot;final&quot;])
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">scale = false: x = [0.999999, 0.001], C_j·x_j = [999.999, 0.001], residual = 0.0e+00, status[&quot;scale&quot;] = false
+scale = true : x = [0.5, 500.0], C_j·x_j = [500.0, 500.0], residual = 0.0e+00, status[&quot;scale&quot;] = true
+scale = false, 0 ≤ x_2 ≤ 300: x = [0.999999, 0.001], C_j·x_j = [999.999, 0.001], final = optimal
+scale = true , 0 ≤ x_2 ≤ 300: x = [0.7, 300.0], C_j·x_j = [700.0, 300.0], final = optimal</code></pre><p>Both estimates fit the row exactly; they differ in which of the many exact solutions is chosen. The minimum-norm solution uses almost only the column with the large coefficient, since a small x_1 already contributes a lot to the row. With <code>scale = true</code>, the columns of <code>A</code>·<code>Z</code> are equilibrated to unit norm and the minimum norm is taken in the scaled variables, so that the two goods contribute equally (500 each); the bounds are rescaled with the columns and enforced exactly (x_2 ≤ 300: 700 and 300).</p><p>Scaling changes the estimate only where the problem leaves a choice, and it requires a diagonal (0/1) <code>Z</code>.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../method/">« How CLSP Works</a><a class="docs-footer-nextpage" href="../reference/">User Reference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 04:47">Wednesday 9 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
