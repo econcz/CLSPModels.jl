@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+CLSPModels = "a65e49ba-345a-4264-b9c0-86190a3d426b"
+
+[sources]
+CLSPModels = {path = ".."}
+
+[compat]
+Documenter = "1"

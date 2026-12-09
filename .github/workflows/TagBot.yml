@@ -1,0 +1,28 @@
+name: TagBot
+on:
+  issue_comment:
+    types:
+      - created
+  workflow_dispatch:
+    inputs:
+      lookback:
+        description: "[DEPRECATED] No longer has any effect"
+        default: "3"
+jobs:
+  TagBot:
+    if: github.event_name == 'workflow_dispatch' || github.actor == 'JuliaTagBot'
+    # ubuntu-slim doesn't support containers, and thus won't work
+    runs-on: ubuntu-latest
+    # The repository default GITHUB_TOKEN permission is read-only, so grant
+    # TagBot what it needs (tags/releases, fallback issues) for this job only.
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+      actions: read
+    steps:
+      - uses: JuliaRegistries/TagBot@682b46547e8bf5a1052e35b8ef8b457cb1449339 # v1.26.2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # Deploy key so that the tags TagBot creates trigger the docs build
+          ssh: ${{ secrets.DOCUMENTER_KEY }}
