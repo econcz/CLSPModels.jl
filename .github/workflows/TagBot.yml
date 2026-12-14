@@ -24,5 +24,7 @@ jobs:
       - uses: JuliaRegistries/TagBot@682b46547e8bf5a1052e35b8ef8b457cb1449339 # v1.26.2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # For locally signed tags, leave the release in draft until the tag is pushed.
+          draft: ${{ vars.TAGBOT_DRAFT == 'true' }}
           # Deploy key so that the tags TagBot creates trigger the docs build
           ssh: ${{ secrets.DOCUMENTER_KEY }}
